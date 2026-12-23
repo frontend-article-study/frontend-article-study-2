@@ -1,0 +1,435 @@
+### 서론
+
+프론트엔드 면접을 준비하며 설계에 대해 다시 복기하기 위해 「오브젝트」를 다시 읽게 되었습니다. 책에서는 클래스로 설명하고 있지만, 이 글에서는 프론트엔드 입장에서 예제 코드와 함께 정리하겠습니다.
+
+### 소프트웨어 모듈의 3가지 목적
+
+책에서는 소프트웨어 모듈이 가져야 하는 목적을 다음과 같이 설명합니다.
+
+1. 동작해야 합니다.
+2. 변경을 위해 존재해야 합니다.
+3. 코드를 읽는 사람과 의사소통이 되어야 합니다. 즉, 이해하기 쉬워야 합니다.
+
+이 중 2번, 변경을 위해 존재해야 한다는 것을 반대로 생각해 보면 변경에 취약한 코드는 무엇일까요?
+
+### 변경에 취약한 코드
+
+변경에 취약한 코드는 객체 간의 의존성이 과한 코드, 즉 결합도가 높은 코드입니다. 
+
+설계를 어렵게 만드는 것은 의존성입니다.
+
+해결 방법은 결합도를 낮추는 것이고, 결합도를 낮추기 위해서는 세부사항을 감추어야 합니다.
+
+이것이 캡슐화입니다.
+
+### 변경에 용이한 코드
+
+그렇다면 변경에 용이한 코드는 어떻게 만들 수 있을까요? 정리하면 다음과 같습니다.
+
+1. 퍼블릭 인터페이스를 통해 메시지를 주고받습니다.
+2. 접근 제어를 이용하여 정보를 차단합니다.
+3. 결합도가 낮을수록 자유롭습니다.
+4. 캡슐화하여 세부사항을 감춥니다.
+
+이러한 것들이 충족된다면 객체는 자기 자신 스스로 문제를 해결할 수 있는 자율적인 존재가 됩니다.
+
+실무에서 겪은 예입니다. 같은 정산 상태를 세 화면이 각자 판단하다 보니 화면마다 다르게 보였습니다. 판단을 훅 하나에 감추고 화면은 결과만 받게 하자 판단하는 곳이 한 곳이 됐습니다.
+
+settlement-status-hook.png
+
+**접근 제어** 
+
+가시성.
+
+- private
+- public
+- 등등 …
+
+프론트엔드 입장에서는 함수의 외부와 내부를 구분하는 것으로 볼 수 있습니다. 객체는 퍼블릭 인터페이스, 즉 메서드를 외부에 공개하고 구현은 은닉합니다. 경계가 명확하면 객체는 자율성을 가지게 되고, 구현은 자유롭게 변경할 수 있습니다.
+
+경계가 명확하면 객체는 자율성을 가지게 되고, 구현은 자유롭게 변경할 수 있습니다.
+
+### 객체지향의 핵심
+
+객체지향의 핵심은 객체가 스스로 상태를 관리하고, 판단하고, 행동하는 것입니다. 자율적인 존재라면 외부의 간섭을 최소화해야 하므로, 객체를 바라보는 생각의 전환이 필요합니다.
+
+- X : 객체가 어떤 데이터를 가져야 할까?
+- O : 객체에 어떤 책임을 할당해야 할까?
+
+### 객체를 무엇으로 정의하는가
+
+그렇다면 객체는 무엇일까요? 객체는 추상화한 무언가를 말합니다. 모듈이라 말할 수 있고 도메인이라 말할 수 있습니다. 결론적으로는 우리가 만든 하나의 독립적이고 추상적인 형태입니다.
+
+도메인(Domain)은 문제를 해결하기 위해 사용자가 프로그램을 사용하는 분야를 의미하며, 예제에서는 영화 예매 결제가 도메인입니다.
+
+도메인은 문제를 해결하기 위해 사용자가 프로그램을 사용하는 분야를 의미하며, 예를 들면 결제, 예매, 예약 등등이 있습니다. 
+
+객체를 정의할 때는 다음과 같은 순서로 고민합니다.
+
+1. 어떤 객체가 필요한지 고민합니다.
+2. 객체는 혼자 동작하지 않고 협력합니다. 협력의 윤곽이 잡힌다면 타입을 분류합니다.
+
+### 설계는 트레이드오프
+
+객체에 책임을 할당하는 방법은 하나로 정해져 있지 않습니다. 설계에는 다음과 같은 두 가지 사실이 있습니다.
+
+1. 어떤 기능을 설계하는 방법은 한 가지 이상일 수 있습니다.
+2. 동일한 기능을 한 가지 이상의 방법으로 설계할 수 있기 때문에 결국 설계는 트레이드오프의 산물입니다.
+
+그렇다면 좋은 설계란 무엇일까요?
+
+1. 오늘 완성하고
+2. 내일 쉽게 변경할 수 있는 설계입니다.
+
+### 코드 의존성과 실행 시점 의존성
+
+트레이드오프는 의존성에서도 동일하게 나타납니다. 클래스 사이의 의존성과 객체 사이의 의존성은 동일하지 않을 수 있습니다.
+
+쉽게 말하면 코드에 적힌 것과 실행되는 것이 같아야 이해하기 쉽다는 뜻입니다. 아래는 두 의존성이 같은 코드입니다.
+
+```tsx
+import { matineeDiscount } from './discount';
+
+function calculatePrice(screening: Screening) {
+  return screening.price - matineeDiscount(screening);
+}
+```
+
+코드에 적힌 `matineeDiscount`가 그대로 실행됩니다. 이 코드만 읽으면 조조 할인이 적용된다는 것을 알 수 있습니다.
+
+- 코드의 의존성과 실행 시점의 의존성이 다르면 다를수록 코드를 이해하기 어려워집니다.
+- 반면 코드의 의존성과 실행 시점의 의존성이 다르면 다를수록 코드는 더 유연해지고 확장 가능해집니다.
+
+이것이 의존성의 양면성입니다.
+
+<u>재사용성 & 확장 가능성은 가독성과 반대이다.</u>
+
+### 상속과 다형성
+
+코드의 의존성과 실행 시점의 의존성을 다르게 만드는 방법이 상속과 다형성입니다.
+
+**상속**
+
+- 부모 클래스가 제공하는 모든 인터페이스를 자식 클래스가 물려받을 수 있습니다.
+- 업캐스팅: 자식 클래스가 부모 클래스를 대신하는 것입니다.
+
+프론트엔드에서는 props 타입을 물려받을 때 같은 일이 일어납니다.
+
+```tsx
+interface ButtonProps {
+  onClick: () => void;
+  disabled?: boolean;
+}
+
+// ButtonProps의 onClick, disabled를 모두 물려받습니다
+interface PayButtonProps extends ButtonProps {
+  amount: number;
+}
+
+const buttonProps: ButtonProps = { onClick: close };
+const payButtonProps: PayButtonProps = { onClick: pay, amount: 12000 };
+
+// ButtonProps만 알고 만든 함수입니다
+function logClick(props: ButtonProps) {
+  console.log('클릭할 수 있는가:', !props.disabled);
+}
+
+logClick(buttonProps);
+// 업캐스팅: PayButtonProps가 ButtonProps 자리에 들어갑니다
+logClick(payButtonProps);
+```
+
+`logClick`은 `ButtonProps`만 알고 만들었지만, `ButtonProps`를 물려받은 `PayButtonProps`도 그대로 받을 수 있습니다.
+
+**다형성**
+
+- 동일한 메시지를 수신했을 때 객체의 타입에 따라 다르게 응답할 수 있는 능력을 의미합니다.
+- 어떤 메서드가 실행될 것인지는 메시지를 수신하는 객체의 클래스가 무엇이냐에 따라 달라집니다.
+- 다형성은 컴파일 시간 의존성과 실행 시간 의존성이 다를 수 있다는 사실을 기반으로 합니다.
+
+아래는 결제 수단을 예제로 작성한 코드입니다.
+
+```tsx
+interface PaymentMethod {
+  label: string;
+  canPay(amount: number): boolean;
+}
+
+const card: PaymentMethod = {
+  label: '신용·체크카드',
+  canPay: () => true,
+};
+
+const points: PaymentMethod = {
+  label: '포인트',
+  canPay: (amount) => balance >= amount,
+};
+
+function PaymentMethodList({ methods, amount }: Props) {
+  return methods.map((method) => (
+    <label key={method.label}>
+      <input type="radio" disabled={!method.canPay(amount)} />
+      {method.label}
+    </label>
+  ));
+}
+```
+
+`PaymentMethodList`는 모든 결제 수단에 `canPay(amount)`라는 동일한 메시지를 보냅니다. 카드는 항상 가능하다고 응답하고, 포인트는 잔액을 비교하여 응답합니다. 코드에는 `PaymentMethod`라는 타입만 적혀 있고, 어떤 결제 수단이 <u>응답할지는 실행 시점에 결정됩니다.</u>
+
+**동적 바인딩과 정적 바인딩**
+
+- 동적 바인딩(지연 바인딩): 메시지와 메서드를 실행 시점에 바인딩하는 방식입니다.
+- 정적 바인딩(초기 바인딩): 실행될 함수를 컴파일 시점에 결정하는 방식입니다.
+
+```tsx
+// 정적 바인딩: 코드에 적힌 함수가 그대로 실행됩니다
+formatWon(12000);
+// 몇 번을 실행해도 formatWon이 실행됩니다 → '12,000원'
+
+// 동적 바인딩: method에 무엇이 들어 있는지에 따라 실행되는 함수가 달라집니다
+const balance = 5000; // 포인트 잔액
+const methods: PaymentMethod[] = [card, points];
+
+for (const method of methods) {
+  console.log(method.label, method.canPay(12000));
+}
+// 첫 번째 실행: method는 card   → card.canPay가 실행됩니다   → '신용·체크카드' true
+// 두 번째 실행: method는 points → points.canPay가 실행됩니다 → '포인트' false
+```
+
+`formatWon(12000)`은 코드만 읽어도 어떤 함수가 실행될지 알 수 있습니다. 반면 `method.canPay(12000)`은 코드는 한 줄이지만, 실행할 때마다 `card.canPay`와 `points.canPay` 중 하나와 연결됩니다. 이 연결이 실행 시점에 일어나기 때문에 동적 바인딩이라고 합니다.
+
+## 추상화
+
+**특징**
+
+1. 세부적인 내용은 무시한 채 상위 정책을 쉽고 간단하게 표현할 수 있다.
+2. 설계를 유연하게 만들 수 있다.
+
+### 유연한 설계
+
+- 책임의 위치를 결정하기 위해 <u>조건문을</u> ****사용하는 것은 협력의 설계 측면에서 좋지 않은 선택.
+- 추상화 중심으로 코드의 구조를 설계하면 확장 가능한 설계를 만들 수 있다.
+    
+    아래는 결제 수단 목록을 조건문으로 작성한 코드입니다.
+    
+    ```tsx
+    function PaymentMethodList({ types, amount, balance }: Props) {
+      return types.map((type) => {
+        let label = '';
+        let canPay = false;
+    
+        if (type === 'CARD') {
+          label = '신용·체크카드';
+          canPay = true;
+        } else if (type === 'POINTS') {
+          label = '포인트';
+          canPay = balance >= amount;
+        }
+    
+        return (
+          <label key={type}>
+            <input type="radio" disabled={!canPay} />
+            {label}
+          </label>
+        );
+      });
+    }
+    ```
+    
+    결제 수단마다 다른 판단을 `PaymentMethodList`가 조건문으로 직접 하고 있습니다. 간편결제가 추가되면 이 컴포넌트에 `else if`를 추가해야 하고, 판단에 필요한 값도 props로 더 받아야 합니다.
+    
+    아래는 다형성에서 작성한 `PaymentMethod`를 이용하여 추상화 중심으로 작성한 코드입니다.
+    
+    ```tsx
+    function PaymentMethodList({ methods, amount }: Props) {
+      return methods.map((method) => (
+        <label key={method.label}>
+          <input type="radio" disabled={!method.canPay(amount)} />
+          {method.label}
+        </label>
+      ));
+    }
+    
+    // 간편결제를 추가합니다
+    const easyPay: PaymentMethod = {
+      label: '간편결제',
+      canPay: (amount) => amount <= 2000000,
+    };
+    
+    <PaymentMethodList methods={[card, points, easyPay]} amount={amount} />
+    ```
+    
+    `PaymentMethodList`에는 조건문이 없고, 결제할 수 있는지는 각 결제 수단이 스스로 판단합니다. 간편결제를 추가할 때 `PaymentMethodList`는 수정하지 않습니다.
+    
+    image.png
+    
+- 유연성이 필요한 곳에 추상화를 사용하라.
+
+구현과 관련된 모든 것들은 트레이드오프 대상이 될 수 있다. 작성하는 코드에는 합당한 이유가 있어야한다. 아주 사소한 결정이라도 트레이드오프를 통해 얻어진 결론과 그렇지 않은 결론 사이의 차이는 크다.
+
+### 합성
+
+합성은 다른 객체를 물려받지 않고, 자신의 안에 포함하여 재사용하는 방법입니다. 아래는 버튼을 예제로 작성한 코드입니다.
+
+```tsx
+function Button({ onClick, disabled, children }: ButtonProps) {
+  return (
+    <button className="btn" onClick={onClick} disabled={disabled}>
+      {children}
+    </button>
+  );
+}
+
+// 합성: Button을 물려받지 않고, 안에 포함하여 사용합니다
+function PayButton({ amount, onPay }: PayButtonProps) {
+  return <Button onClick={onPay}>{formatWon(amount)} 결제하기</Button>;
+}
+```
+
+`PayButton`은 `Button`의 props, 즉 퍼블릭 인터페이스만 알고 있습니다. `Button`의 내부 구현이 변경되어도 `PayButton`은 수정하지 않습니다.
+
+포함할 대상을 밖에서 넘겨받으면, 실행 시점에 다른 것으로 바꿀 수 있습니다.
+
+```tsx
+function PaymentBar({ amount, action }: { amount: number; action: ReactNode }) {
+  return (
+    <div className="bottom-bar">
+      <strong>{formatWon(amount)}</strong>
+      {action}
+    </div>
+  );
+}
+
+// 결제 전: 결제 버튼을 포함합니다
+<PaymentBar amount={12000} action={<PayButton amount={12000} onPay={pay} />} />
+
+// 결제 후: 안내 문구를 포함합니다
+<PaymentBar amount={12000} action={<p>이미 결제한 예매입니다.</p>} />
+```
+
+`PaymentBar`의 코드에는 `ReactNode`라는 타입만 적혀 있고, 무엇을 포함할지는 실행 시점에 결정됩니다. `PaymentBar`는 수정하지 않고 포함하는 대상만 바꿀 수 있습니다.
+
+## 역할 책임 협력
+
+### 협력
+
+협력이란? 어떤 객체가 다른 객체에게 무엇인가를 요청하는 것.
+
+요청했을때 메서드가 아닌 구현부에 접근하게 되면 자율성이 훼손된다.
+
+구현부 접근은 결국 객체1 → 객체2로했을때 객체2가 수동적인 객체가 될 수 밖에 없음을 뜻한다.(객체2가 자유롭지 못하기 때문에)
+
+image.png
+
+결과적으로 객체를 자율적으로 만드는 가장 기본적인 방법은 내부 구현을 캡슐화 하는 것이다.
+
+객체가 협력에 참여할 수 잇는 이유는 협력에 필요한 적절한 행동을 보유하고 있기 때문이다. 
+
+→ 객체의 행동을 결정하는 것은 객체가 참여하고 있는 협력이다. 
+
+→ 협력이 바뀌면 객체가 제공해야하는 행동 역시 바뀌어야한다.
+
+### 책임
+
+하는것
+
+- 객체를 생성하거나 계산을 수행하는 등의 스스로 하는 것
+- 다른 객체의 행동을 시작시키는 것
+- 다른 객체의 활동을 제어하고 조절하는 것
+
+아는것
+
+- 사적인 정보에 관해 아는 것
+- 관련된 객체에 관해 아는 것
+- 자신이 유도하거나 계산할 수 있는 것에 관해 아는 것
+
+책임의 관점에서 아는것과 하는것이 밀접하게 연관되어있다. 객체는 자신이 맡은 책임을 수행하는 데 <u>필요한 정보를 알고 있을 책임</u>이 있다.
+
+또한 객체는 자신이 할 수 없는 작업을 도와줄 객체를 알고 있을 책임이 있다.
+
+책임은 객체지향 설계의 핵심이다.
+
+얼마나 적절한 책임을 할당하느냐.
+
+### 책임 할당
+
+자율적인 객체를 만드는 가장 기본적인 방법은 책임을 수행하는 데 필요한 정보를 가장 잘 알고 있는 전문가에게 그 책임을 할당하는 것이다. - 정보 전문가 패턴
+
+이것은 일상생활에서 도움을 요청하는 것과 비슷하다.
+
+image.png
+
+객체지향 설계는 협력에 필요한 메시지를 찾고 메시지에 적절한 객체를 선택하는 과정을 반복한다.
+
+결정된 메시지가 <u>객체의 퍼블릭 인터페이스를 구성한다는 점도 굉장히 중요하다.</u>
+
+### 책임 주도 설계
+
+**메시지가 객체를 결정한다.**
+
+image.png
+
+- 객체가 충분히 추상적이면서 미니멀리즘을 따르는 인터페이스를 가지게 하고 싶다면 메시지가 객체를 선택하게 하라.
+
+**행동이 상태를 결정한다.**
+
+image.png
+
+객체의 행동은 객체가 협력에 참여할 수 있는 유일한 방법이다. <u>객체가 협력에 적합한지를 결정하는 것은 그 객체의 상태가 아니라 행동이다.</u>
+
+주의해야할 점은 객체의 행동이 아니라 상태에 초점을 맞추는 것이다.
+
+상태확인 → 행동 결정 XX
+
+image.png
+
+이러한 방식은 내부 구현을 건들게 된다.
+
+### 역할
+
+역할은 객체가 참여할 수 있는 일종의 슬롯입니다. 코드에는 역할만 적혀 있고, 그 자리에 어떤 객체가 들어올지는 실행 시점에 결정됩니다.
+
+role.png
+
+- 역할: 다른 객체로 바꾸어 넣을 수 있는 자리입니다. 예제에서는 쿠폰입니다.
+- 객체: 실행 시점에 그 자리에 들어오는 것입니다. 예제에서는 3,000원 쿠폰과 10% 쿠폰입니다.
+- 결과: 객체가 메시지에 응답한 값입니다. 요금은 결과이지 역할이 아닙니다.
+
+```tsx
+interface Coupon {                  // 역할
+  discount(price: number): number;  // 책임: 할인 금액을 계산한다
+}
+
+const fixedCoupon: Coupon = { discount: () => 3000 };               // 객체
+const percentCoupon: Coupon = { discount: (price) => price * 0.1 }; // 객체
+
+function finalPrice(price: number, coupon: Coupon) {
+  return price - coupon.discount(price);
+}
+
+finalPrice(20000, fixedCoupon);   // 17000
+finalPrice(20000, percentCoupon); // 18000
+```
+
+`finalPrice`의 코드는 그대로이고, 쿠폰 자리에 들어온 객체만 바뀌었습니다. 그래서 결과가 달라집니다.
+
+역할은 객체가 참여할 수 있는 일종의 슬롯이다.
+
+객체에 관해 생각할 때 ‘이 객체가 무슨 역할을 수행해야 하는가?’라고 자문할 때.
+
+**개인적인 생각**
+
+- 여기서 말하는 것들이 가능하려면 기초적으로 세부사항과 본질, 도메인을 분리하는 것이라 생각한다.
+
+**중요하게 본 점.**
+
+1. 트레이드 오프를 보기 위한 동적과 정적의 차이, 재사용성과 코드 가독성의 차이 이해.
+2. 절차지향과 객체지향의 차이
+    
+    절차지향에서는 만들고 붙인다. 이는 객체라는 개념이 없어도 가능하다.
+    
+    객체지향에서는 객체를 만들고 책임을 부여하고 객체끼리 대화해본 결과. 필요한 것들을 만들기 시작한다.
+    
+3. 정보 전문가
