@@ -868,7 +868,7 @@
 | 발표자 | 발표 내용 |
 | ------ | --------- |
 | 김재환 | [오브젝트 복습 1편](https://github.com/frontend-article-study/frontend-article-study-2/blob/main/jaehwan/%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EB%B3%B5%EC%8A%B5/1%ED%8E%B8) |
-| 김진솔 | []() |
+| 김진솔 | [AI에게 하나만 담아 달랬는데 왜 두 개가 담겼을까? - WebMCP](https://github.com/frontend-article-study/frontend-article-study-2/blob/main/jinsoul/Articles/Shopify%20WebMCP.md) |
 <!--
 표 템플릿
 | 발표자 | 발표 내용 |
